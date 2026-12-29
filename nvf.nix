@@ -1,4 +1,9 @@
-{ config, pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 {
   programs.nvf = {
     enable = true;
@@ -34,7 +39,7 @@
 
         languages = {
           markdown.enable = true;
-          tsx.enable = true; 
+          tsx.enable = true;
           rust.enable = true;
           python.enable = true;
           lua.enable = true;
