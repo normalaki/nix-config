@@ -1,8 +1,4 @@
-{
-  writeShellApplication,
-  fzf,
-  nix-search-tv,
-}:
+{ writeShellApplication, fzf, nix-search-tv }:
 
 writeShellApplication {
   name = "ns";

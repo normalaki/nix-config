@@ -1,9 +1,4 @@
-{
-  config,
-  pkgs,
-  lib,
-  ...
-}:
+{  config, pkgs, lib, ... }:
 {
   programs.nvf = {
     enable = true;
@@ -43,7 +38,11 @@
           rust.enable = true;
           python.enable = true;
           lua.enable = true;
-          nix.enable = true;
+          nix = {
+            enable = true;
+            lsp.enable = false;
+            format.enable = false;
+          };
         };
       };
     };

@@ -18,15 +18,15 @@
       system = "x86_64-linux";
       modules = [
         ./configuration.nix
-	home-manager.nixosModules.home-manager
+        home-manager.nixosModules.home-manager
         nvf.nixosModules.nvf
-	{
-	  home-manager.useGlobalPkgs = true;
-	  home-manager.useUserPackages = true;
-	  home-manager.extraSpecialArgs = { inherit inputs; };
-	  home-manager.users.user = ./home.nix;
+        {
+          home-manager.useGlobalPkgs = true;
+          home-manager.useUserPackages = true;
+          home-manager.extraSpecialArgs = { inherit inputs; };
+          home-manager.users.user = ./home.nix;
           home-manager.backupFileExtension = "bak";
-	}
+        }
       ];
     };
   };
