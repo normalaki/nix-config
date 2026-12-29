@@ -1,51 +1,33 @@
 {
-  description = "A very cool Nix flake";
+  description = "A very basic flake";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
     nvf = {
       url = "github:notashelf/nvf";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    freesmlauncher.url = "github:FreesmTeam/FreesmLauncher/a8736ba17f4d6274f4351a1d7eeff8d0ced89355";
-
   };
 
-  outputs = { self, nixpkgs, home-manager, nvf, freesmlauncher, ... }@inputs:
-    let
+  outputs = inputs@{ self, nixpkgs, home-manager, nvf, ... }: {
+    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      pkgs = nixpkgs.legacyPackages.${system};
-    in {
-      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-        inherit system;
-	specialArgs = { inherit inputs; };
-        modules = [
-          ./configuration.nix
-          ./nix-ld.nix
-          #aerothemeplasma-nix.nixosModules.aerothemeplasma-nix
-          home-manager.nixosModules.home-manager
-          nvf.nixosModules.nvf
-          {
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              extraSpecialArgs = { inherit inputs; };
-              users.user = ./home.nix;
-              backupFileExtension = "bak";
-            };
-
-            environment.systemPackages = [
-              inputs.freesmlauncher.packages.${system}.freesmlauncher
-            ];
-          }
-        ];
-      };
+      modules = [
+        ./configuration.nix
+	home-manager.nixosModules.home-manager
+        nvf.nixosModules.nvf
+	{
+	  home-manager.useGlobalPkgs = true;
+	  home-manager.useUserPackages = true;
+	  home-manager.extraSpecialArgs = { inherit inputs; };
+	  home-manager.users.user = ./home.nix;
+          home-manager.backupFileExtension = "bak";
+	}
+      ];
     };
+  };
 }

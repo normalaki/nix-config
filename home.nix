@@ -1,136 +1,105 @@
-{ config, pkgs, inputs, ... }:
+{ config, pkgs, ... }:
 
 {
-
   # Home Manager needs a bit of information about you and the
   # paths it should manage.
   home.username = "user";
   home.homeDirectory = "/home/user";
 
-  programs.obs-studio = {
+  # Packages that should be installed to the user profile.  # mpv
+  programs.mpv = {
     enable = true;
-    plugins = with pkgs.obs-studio-plugins; [
-      wlrobs
-      obs-pipewire-audio-capture
-    ];
+    config.volume = 75;
   };
+  home.packages = with pkgs; [
+    htop
+    fortune
+    vesktop
+    tenacity
+    qt6Packages.qt6ct
+    qt6Packages.qtstyleplugin-kvantum
+    audacious
+    yt-dlp
+    fastfetch
+    krita
+    pfetch
+    qbittorrent
+  ];
 
-  programs.hyfetch = {
-    enable = true;
-    settings = {
-      color_align.mode = "horizontal";
-      mode = "rgb";
-      preset = "transgender";
-      backend = "fastfetch";
-      pride_month_disable = true;
+  # Fastfetch
+  xdg.configFile."fastfetch/config.jsonc".source =
+    "${pkgs.fastfetch}/share/fastfetch/presets/examples/13.jsonc";
+
+  # Xfconf
+  xfconf.settings = {
+    xsettings = {
+      "Gtk/FontName" = "Fira Sans 10";
+      "Gtk/MonospaceFontName" = "JetBrains Mono 10";
+    };
+    xfwm4 = {
+      "general/title_font" = "Fira Sans Bold 10";
     };
   };
 
-  /*programs.wofi = {
-    enable = true;
-    settings = {
-      width = 400;
-      height = 300;
-      location = "center";
-      show = "drun";
-      prompt = "Search...";
-      filter_title = true;
-    };
-  };*/
-  
+  # Git
   programs.git = {
     enable = true;
     settings = {
       user = {
-        name = "chk_it";
-	      email = "ezman2915@gmail.com";
+        name = "chkit";
+        email = "a@a.com";
       };
-      credential.helper = [
-        "store"
-      ];
+      init.defaultBranch = "main";
+      pull.rebase = true;
+      push.autoSetupRemote = true;
+      core.editor = "vim";
     };
   };
 
-  programs.firefox = {
+  # MIME
+  xdg.mimeApps = {
     enable = true;
-    profiles.default = {
-      id = 0;
+    defaultApplications = {
+      "audio/mpeg" = "audacious.desktop";
+      "audio/flac" = "audacious.desktop";
+      "audio/ogg" = "audacious.desktop";
+      "audio/x-wav" = "audacious.desktop";
+      "audio/mp4" = "audacious.desktop";
+      "audio/aac" = "audacious.desktop";
 
-      name = "Default";
-
-      #extraConfig = builtins.readFile ./misc/arkenfox.js;
-      
-      /*settings = {
-        "browser.startup.blankWindow" = true;
-      	"signon.rememberSignons" = false;
-      	"privacy.resistFingerprinting" = true;
-      	"privacy.block_mozAddonManager" = true;
-      };*/
+      "video/mp4" = "mpv.desktop";
+      "video/x-matroska" = "mpv.desktop";
+      "video/webm" = "mpv.desktop";
+      "video/avi" = "mpv.desktop";
+      "video/quicktime" = "mpv.desktop";
     };
   };
 
-  /*programs.foot = {
-    enable = true;
-    settings.main.font = "monospace:size=12";
-    #settings.main.initial-window-size-chars = "128x46";
-  };*/
-
-  home.pointerCursor = {
-    enable = true;
-    gtk.enable = true;
-    x11.enable = true;
-    package = pkgs.kdePackages.breeze;
-    name = "breeze-cursors";
-    size = 24;
-  };
-
+  # Themes
   gtk = {
     enable = true;
     theme = {
-      name = "Breeze-Dark";
-      package = pkgs.kdePackages.breeze; 
+      name = "Nordic-darker";
+      package = pkgs.nordic;
     };
     iconTheme = {
-      name = "breeze-dark";
-      package = pkgs.kdePackages.breeze-icons;
+      name = "Papirus-Dark";
+      package = pkgs.papirus-icon-theme;
+    };
+    gtk3.extraConfig = {
+      gtk-application-prefer-dark-theme = 1;
+    };
+    gtk4.extraConfig = {
+      gtk-application-prefer-dark-theme = 1;
     };
   };
 
-  /*dconf = {
-    settings = {
-      "org/gnome/desktop/interface" = {
-        color-scheme = "prefer-dark";
-        gtk-theme = "Adwaita-dark";
-      };
-    };
-  };*/
+  qt = {
+    enable = true;
+    platformTheme.name = "qtct";
+    style.name = "kvantum";
+  };
 
-  # Packages that should be installed to the user profile.
-  home.packages = with pkgs; [
-    fortune
-    cowsay
-    kdePackages.kdenlive
-    love
-    figlet
-    blender
-    heroic
-    kdePackages.k3b
-    linuxwave
-    vesktop
-    drawy
-  ];
-
-  # Files
-  home.file.".config/niri/config.kdl".source = ./niri.kdl;
-
-  # This value determines the Home Manager release that your
-  # configuration is compatible with. This helps avoid breakage
-  # when a new Home Manager release introduces backwards
-  # incompatible changes.
-  #
-  # You can update Home Manager without changing this value. See
-  # the Home Manager release notes for a list of state version
-  # changes in each release.
   home.stateVersion = "26.11";
 
   # Let Home Manager install and manage itself.
