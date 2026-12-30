@@ -14,11 +14,11 @@
         STOP_CHARGE_THRESH_BAT1 = 80;
 
         # CPU scaling & energy policy
-        CPU_SCALING_GOVERNOR_ON_AC = "balanced";
+        CPU_SCALING_GOVERNOR_ON_AC = "powersave";
         CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
-        CPU_ENERGY_PERF_POLICY_ON_AC = "balanced";
+        CPU_ENERGY_PERF_POLICY_ON_AC = "balance_power";
         CPU_ENERGY_PERF_POLICY_ON_BAT = "power";
-        CPU_MAX_PERF_ON_AC = 100;
+        CPU_MAX_PERF_ON_AC = 70;
         CPU_MAX_PERF_ON_BAT = 30;
 
         # PCIe, Wi-Fi, and runtime power management

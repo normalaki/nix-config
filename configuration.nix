@@ -53,6 +53,13 @@
     "flakes"
   ];
 
+  # aliases
+  environment.shellAliases = {
+    ls = "eza --icons=auto --group-directories-first";
+    ll = "eza -l --icons=auto --git --group-directories-first";
+    lt = "eza --tree --level=2 --icons=auto";
+  };
+
   # Enable the X11 windowing system.
   services.xserver.enable = true;
 
@@ -115,6 +122,9 @@
     enable = true;
     openFirewall = true;
   };
+  
+  # Flatpak.
+  services.flatpak.enable = true;
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
@@ -142,6 +152,9 @@
     fzf
     nix-search-tv
     (pkgs.callPackage ./nix-search-tv-fzf.nix { })
+    eza
+    yazi
+    flatpak
   ];
 
   fonts = {
