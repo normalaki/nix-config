@@ -4,8 +4,7 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
-    ./tlp.nix
-    ./nvf.nix
+    ./modules/default.nix
   ];
 
   # Use the systemd-boot EFI boot loader.
@@ -151,10 +150,11 @@
     aria2
     fzf
     nix-search-tv
-    (pkgs.callPackage ./nix-search-tv-fzf.nix { })
+    (pkgs.callPackage ./modules/nix-search-tv-fzf.nix { })
     eza
     yazi
     flatpak
+    alsa-tools
   ];
 
   fonts = {

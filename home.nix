@@ -22,8 +22,8 @@
     yt-dlp
     fastfetch
     krita
-    pfetch
     qbittorrent
+    prismlauncher
   ];
 
   # Fastfetch
