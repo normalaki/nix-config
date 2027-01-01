@@ -63,8 +63,12 @@
   services.xserver.enable = true;
 
   # Enable the XFCE Desktop Environment.
-  services.xserver.displayManager.lightdm.enable = true;
-  services.xserver.desktopManager.xfce.enable = true;
+  services.displayManager.ly.enable = true;
+  services.xserver = {
+    displayManager.sessionCommands = ''
+      xwallpaper --zoom /etc/nixos/modules/dots/walls/desert.png
+    '';
+  };
 
   # Configure keymap in X11
   services.xserver.xkb = {
@@ -121,11 +125,24 @@
     enable = true;
     openFirewall = true;
   };
+
+  # GVFS
+  services.gvfs.enable = true;
   
   # Flatpak.
   services.flatpak.enable = true;
 
-  # Allow unfree packages
+  # Dconf
+  programs.dconf.enable = true;
+
+  # XDG portals
+  xdg.portal = {
+    enable = true;
+    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+    config.xmonad.default = [ "gtk" ];
+  };
+
+# Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
   # List packages installed in system profile.
@@ -135,8 +152,8 @@
     wget
     git
     neovim
-    xfce4-whiskermenu-plugin
-    xfce4-docklike-plugin
+    #xfce4-whiskermenu-plugin
+    #xfce4-docklike-plugin
     btop
     tree
     distrobox
@@ -155,6 +172,10 @@
     yazi
     flatpak
     alsa-tools
+    #flat-remix-gtk
+    papirus-icon-theme
+    xwallpaper
+    alacritty
   ];
 
   fonts = {

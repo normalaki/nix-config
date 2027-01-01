@@ -4,5 +4,6 @@
   imports = [
     ./tlp.nix
     ./nvf.nix
+    ./xmonad.nix
   ];
 }

@@ -1,8 +1,10 @@
 { config, pkgs, ... }:
 
 {
-  # Home Manager needs a bit of information about you and the
-  # paths it should manage.
+
+  imports = [
+    ./modules/dots/file-placement-home.nix
+  ];
   home.username = "user";
   home.homeDirectory = "/home/user";
 
@@ -23,25 +25,41 @@
     fastfetch
     krita
     qbittorrent
-    prismlauncher
+    luanti
+    tty-clock
+    genact
+    pipes
+    cava
   ];
 
   # Fastfetch
   xdg.configFile."fastfetch/config.jsonc".source =
     "${pkgs.fastfetch}/share/fastfetch/presets/examples/13.jsonc";
 
-  # Xfconf
-  xfconf.settings = {
-    xsettings = {
-      "Gtk/FontName" = "Fira Sans 10";
-      "Gtk/MonospaceFontName" = "JetBrains Mono 10";
-    };
-    xfwm4 = {
-      "general/title_font" = "Fira Sans Bold 10";
+  # allacritty
+  programs.alacritty = {
+    enable = true;
+    theme = "catppuccin_mocha";
+    settings = {
+      font = {
+        size = 9;
+        normal = {
+          family = "JetBrainsMono Nerd Font";
+          style = "Regular";
+        };
+        bold = {
+          family = "JetBrainsMono Nerd Font";
+          style = "Bold";
+        };
+        italic = {
+          family = "JetBrainsMono Nerd Font";
+          style = "Italic";
+        };
+      };
     };
   };
 
-  # Cursor
+# Cursor
   home.pointerCursor = {
     enable = true;
     name = "Bibata-Modern-Classic";
@@ -85,22 +103,15 @@
     };
   };
 
-  # Themes
   gtk = {
     enable = true;
-    theme = {
-      name = "Nordic-darker";
-      package = pkgs.nordic;
-    };
     iconTheme = {
       name = "Papirus-Dark";
       package = pkgs.papirus-icon-theme;
     };
-    gtk3.extraConfig = {
-      gtk-application-prefer-dark-theme = 1;
-    };
-    gtk4.extraConfig = {
-      gtk-application-prefer-dark-theme = 1;
+    theme = {
+      package = pkgs.flat-remix-gtk;
+      name = "Flat-Remix-GTK-Violet-Dark";
     };
   };
 
@@ -108,6 +119,10 @@
     enable = true;
     platformTheme.name = "qtct";
     style.name = "kvantum";
+  };
+
+  dconf.settings = {
+    "org/gnome/desktop/interface".color-scheme = "prefer-dark";
   };
 
   home.stateVersion = "26.11";
