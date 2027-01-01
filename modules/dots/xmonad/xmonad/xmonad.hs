@@ -4,9 +4,13 @@ import XMonad.Layout.Spacing
 import XMonad.Hooks.DynamicLog
 import XMonad.Hooks.StatusBar
 import XMonad.Hooks.ManageDocks
+import XMonad.Hooks.EwmhDesktops (ewmh, ewmhFullscreen)
 import XMonad.Util.SpawnOnce (spawnOnce)
+import XMonad.Layout.NoBorders (noBorders)
+import XMonad.Layout.MultiToggle (mkToggle, single, Toggle(..))
+import XMonad.Layout.MultiToggle.Instances (StdTransformers(NBFULL))
 
-customLayoutHook = avoidStruts $ spacingWithEdge 3 $ layoutHook def
+customLayoutHook = mkToggle (single NBFULL) $ avoidStruts $ spacingWithEdge 3 $ layoutHook def
 
 customXmobarPP :: PP
 customXmobarPP = def
@@ -20,17 +24,18 @@ customStatusbar = statusBarProp "xmobar" (pure customXmobarPP)
 customKeys = 
     [ ("M-<Return>", spawn "alacritty")
     , ("M-d", spawn "rofi -show drun")
+    , ("M-f", sendMessage (Toggle NBFULL))
     , ("M-S-r", spawn "xmonad --recompile" >> spawn "xmonad --restart")
     , ("M-q", kill)
-    , ("<XF86AudioRaiseVolume>", spawn "wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+")
-    , ("<XF86AudioLowerVolume>", spawn "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-")
-    , ("<XF86AudioMute>",        spawn "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")
-    , ("<XF86AudioMicMute>",     spawn "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle")
-    , ("<XF86MonBrightnessUp>",   spawn "brightnessctl set +5%")
-    , ("<XF86MonBrightnessDown>", spawn "brightnessctl set 5%-")
+    , ("<XF86AudioRaiseVolume>",spawn "wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+")
+    , ("<XF86AudioLowerVolume>",spawn "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-")
+    , ("<XF86AudioMute>",spawn "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")
+    , ("<XF86AudioMicMute>",spawn "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle")
+    , ("<XF86MonBrightnessUp>",spawn "brightnessctl set +5%")
+    , ("<XF86MonBrightnessDown>",spawn "brightnessctl set 5%-")
     ]
 
-main = xmonad $ withEasySB customStatusbar defToggleStrutsKey $ def
+main = xmonad $ ewmhFullscreen $ ewmh $ withEasySB customStatusbar defToggleStrutsKey $ def
     { modMask = mod4Mask
     , terminal = "alacritty"
     , borderWidth = 2
