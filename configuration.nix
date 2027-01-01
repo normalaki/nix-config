@@ -152,8 +152,6 @@
     wget
     git
     neovim
-    #xfce4-whiskermenu-plugin
-    #xfce4-docklike-plugin
     btop
     tree
     distrobox
@@ -172,7 +170,7 @@
     yazi
     flatpak
     alsa-tools
-    #flat-remix-gtk
+    flat-remix-gtk
     papirus-icon-theme
     xwallpaper
     alacritty
