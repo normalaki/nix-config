@@ -59,6 +59,11 @@
     lt = "eza --tree --level=2 --icons=auto";
   };
 
+  # variables
+  environment.sessionVariables = {
+    "QT_QPA_PLATFORMTHEME" = "qt6ct";
+  };
+
   # Enable the X11 windowing system.
   services.xserver.enable = true;
 
