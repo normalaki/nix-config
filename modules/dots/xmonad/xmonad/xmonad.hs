@@ -12,6 +12,11 @@ import XMonad.Layout.MultiToggle.Instances (StdTransformers(NBFULL))
 
 customLayoutHook = mkToggle (single NBFULL) $ avoidStruts $ spacingWithEdge 3 $ layoutHook def
 
+customStartupHook :: X ()
+customStartupHook = do
+    spawnOnce "xset s 300"
+    spawnOnce "xset +dpms dpms 0 0 600"
+
 customXmobarPP :: PP
 customXmobarPP = def
     { ppCurrent = xmobarColor "#0db9d7" ""
@@ -27,6 +32,7 @@ customKeys =
     , ("M-f", sendMessage (Toggle NBFULL))
     , ("M-S-r", spawn "xmonad --recompile" >> spawn "xmonad --restart")
     , ("M-q", kill)
+    , ("M-S-l", spawn "xset s activate")
     , ("<XF86AudioRaiseVolume>",spawn "wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+")
     , ("<XF86AudioLowerVolume>",spawn "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-")
     , ("<XF86AudioMute>",spawn "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")

@@ -166,15 +166,12 @@
     unrar
     ffmpeg
     mpv
-    gparted
-    aria2
     fzf
     nix-search-tv
     (pkgs.callPackage ./modules/nix-search-tv-fzf.nix { })
     eza
     yazi
     flatpak
-    alsa-tools
     flat-remix-gtk
     papirus-icon-theme
     xwallpaper
