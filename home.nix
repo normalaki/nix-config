@@ -3,7 +3,7 @@
 {
 
   imports = [
-    ./modules/dots/file-placement-home.nix
+    ./modules/dots/default.nix
   ];
   home.username = "user";
   home.homeDirectory = "/home/user";
@@ -30,34 +30,12 @@
     genact
     pipes
     cava
+    unimatrix
+    lavat
   ];
 
   # Fastfetch
-  xdg.configFile."fastfetch/config.jsonc".source =
-    "${pkgs.fastfetch}/share/fastfetch/presets/examples/13.jsonc";
-
-  # allacritty
-  programs.alacritty = {
-    enable = true;
-    theme = "catppuccin_mocha";
-    settings = {
-      font = {
-        size = 9;
-        normal = {
-          family = "JetBrainsMono Nerd Font";
-          style = "Regular";
-        };
-        bold = {
-          family = "JetBrainsMono Nerd Font";
-          style = "Bold";
-        };
-        italic = {
-          family = "JetBrainsMono Nerd Font";
-          style = "Italic";
-        };
-      };
-    };
-  };
+  xdg.configFile."fastfetch/config.jsonc".source = "${pkgs.fastfetch}/share/fastfetch/presets/examples/13.jsonc";
 
 # Cursor
   home.pointerCursor = {

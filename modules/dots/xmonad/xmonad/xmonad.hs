@@ -12,11 +12,6 @@ import XMonad.Layout.MultiToggle.Instances (StdTransformers(NBFULL))
 
 customLayoutHook = mkToggle (single NBFULL) $ avoidStruts $ spacingWithEdge 3 $ layoutHook def
 
-customStartupHook :: X ()
-customStartupHook = do
-    spawnOnce "xset s 300"
-    spawnOnce "xset +dpms dpms 0 0 600"
-
 customXmobarPP :: PP
 customXmobarPP = def
     { ppCurrent = xmobarColor "#0db9d7" ""
